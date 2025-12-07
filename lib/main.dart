@@ -1,8 +1,8 @@
-import 'package:cv/bottombar/Accountpage.dart';
-import 'package:cv/bottombar/Homepage.dart';
-import 'package:cv/bottombar/Searchpage.dart';
-import 'package:cv/bottombar/Settingpage.dart';
+import 'package:cv/SettingsPage.dart';
 import 'package:flutter/material.dart';
+import 'home_page.dart';
+import 'cart_page.dart';
+import 'profile_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,14 +16,13 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  int _currentIndex = 0; // المؤشر للصفحة الحالية
+  int index = 0;
 
-  // الصفحات الأربعة
-  final List<Widget> pages = [
+  final pages = [
     HomePage(),
-    SearchPage(),
-    SettingsPage(),
-
+    CartPage(),
+    ProfilePage(),
+    SettingsPage()
   ];
 
   @override
@@ -32,39 +31,24 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
 
       home: Scaffold(
-        appBar: AppBar(
-          title: Text("Bottom Nav App"),
-          backgroundColor: Colors.blueGrey,
-        ),
-
-        body: pages[_currentIndex],
+        body: pages[index],
 
         bottomNavigationBar: BottomNavigationBar(
-          currentIndex: _currentIndex,
-          selectedItemColor: Colors.orange,
-          unselectedItemColor: Colors.blue,
-          onTap: (index) {
+          currentIndex: index,
+          selectedItemColor: Colors.green,
+          unselectedItemColor: Colors.grey,
+
+          onTap: (value) {
             setState(() {
-              _currentIndex = index;
+              index = value;
             });
           },
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: "Home",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.search),
-              label: "Search",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.settings),
-              label: "Settings",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person),
-              label: "Account",
-            ),
+
+          items: [
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: "الرئيسية"),
+            BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: "السلة"),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: "الحساب "),
+            BottomNavigationBarItem(icon: Icon(Icons.settings), label: "الإعدادات"),
           ],
         ),
       ),
